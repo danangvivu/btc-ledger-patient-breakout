@@ -90,6 +90,12 @@ class Bot:
                 return
             self.btc -= amount
             self.qty[asset] += q
+            # The position's cost basis is the fill open, which can gap
+            # above the decision close: the trailing stop's peak must
+            # start there, not at the lower decision close, or a normal
+            # pullback from the fill price would trip the stop early.
+            if open_ > self.peak[asset]:
+                self.peak[asset] = open_
         else:
             gross = (amount * open_) // PBTC
             self.btc += after_fee(gross)

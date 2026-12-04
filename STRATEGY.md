@@ -73,6 +73,8 @@ in chop, and the bot does exactly that.
   marked at latest closes), so a buy never asks for BTC it does not
   hold and a sell never sells more than the position. A pending order
   whose asset has no candle at the next step is dropped (no_candle),
-  exactly as the replay rejects it.
+  exactly as the replay rejects it. The trailing stop's peak starts at
+  the fill open, not the decision close: a buy that fills above the
+  close it was decided on does not trip its own stop on the way back.
 - A line it cannot parse is answered `hold`, so the bot stays in
   lockstep whatever arrives.
